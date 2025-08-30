@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tracker.css"> 
+</head>
+  <body>
+    <div class="header">
+        <p class="m-0">Expense <br>Tracker <br>by Tarun Pindi
+        <img src="spending.png" alt="" width="35px">
+        </p>
+    </div>
+    <div class="input-form">
+        <div class="form-floating inputs">
+        <input type="date" class="form-control dateInput" id="floatingInput" placeholder="name@example.com">
+        <label for="floatingInput">Date</label>
+     </div>
+        <div class="form-floating inputs">
+        <input type="email" class="form-control amountInput" id="floatingInput" placeholder="name@example.com">
+        <label for="floatingInput">Amount</label>
+        </div>
+         <select class="form-select inputs transactionType" aria-label="Default select example">
+                <option selected>Transaction Type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+         <button class="btn" id="add-button" onclick="addRow()">+</button>
+    </div>
+
+    <div class="cards mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title m-0">Total Income
+                    <img src="wallet-filled-money-tool.png" alt="" width="35px" >
+                </h5>
+                <h1 class="m-0">
+                    <img src="currency2.png" alt="" width="35px">
+                    <span id="totalIncome" class="m-0">0</span>
+                </h1>
+                
+            </div>
+            </div>
+             <div class="card">
+            <div class="card-body">
+                <h5 class="card-title m-0">Total Expense
+                    <img src="expenses.png" alt="" width="40px" >
+                </h5>
+                <h1 class="m-0">
+                    <img src="currency2.png" alt="" width="35px">
+                    <span id="expense" class="m-0">0</span>
+                </h1>
+                
+            </div>
+            </div>
+             <div class="card">
+            <div class="card-body">
+                <h5 class="card-title m-0">Balance 
+                    <img src="rupee.png" alt="" width="35px" >
+                </h5>
+                <h1 class="m-0">
+                    <img src="currency2.png" alt="" width="35px">
+                    <span id="balance" class="m-0">0</span>
+                </h1>
+                
+            </div>
+            </div>
+    </div>
+    <table class="transaction-table" id="table">
+        <tr id="header-row">
+            <th>Amount</th>
+            <th>Transaction Type</th>
+            <th>Transaction Date</th>
+            <th>Action</th>
+        </tr>
+          
+
+    </table>
+
+    <script>
+        let table=document.getElementById('table');
+        console.log("Table: ",table);
+
+        function deleteRow(row){
+            console.log("Deleted from rows");
+            console.log(row);
+            row.remove();
+              recalcTotals();
+        }
+
+        function recalcTotals(){
+            let rows = table.getElementsByTagName('tr');
+
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let balance = 0;
+
+        for (let i = 1; i < rows.length; i++) {
+            let cells = rows[i].getElementsByTagName('td');
+            let amount = parseInt(cells[0].innerText);
+            let type = cells[1].innerText;
+
+        if(type=='income'){
+            totalIncome += amount;
+            balance += amount;
+        } else if(type=='expense'){
+            totalExpense += amount;
+            balance -= amount;
+        }
+    }
+         document.getElementById('totalIncome').innerText = totalIncome;
+            document.getElementById('expense').innerText = totalExpense;
+            document.getElementById('balance').innerText = balance;
+}
+
+
+        function addRow(){
+            let date=document.getElementsByClassName('dateInput')[0].value
+            let amount=document.getElementsByClassName('amountInput')[0].value
+            let transactionType=document.getElementsByClassName('transactionType')[0].value
+
+
+            if (date === "" || amount === "" || transactionType === "Transaction Type") {
+                alert("Please fill all input fields");
+                return; 
+            }
+
+            let row=document.createElement('tr')
+
+            let amountcell=document.createElement('td')
+            amountcell.innerText=amount;
+
+            let transactioncell=document.createElement('td')
+            transactioncell.innerText=transactionType;
+
+            let datecell=document.createElement('td')
+            datecell.innerText=date;
+
+            let bincell=document.createElement('td')
+          
+
+            row.appendChild(amountcell)
+            row.appendChild(transactioncell)
+            row.appendChild(datecell)
+            row.appendChild(bincell)
+
+            table.appendChild(row)
+
+            let totalIncome=document.getElementById('totalIncome').innerText
+            let totalExpense=document.getElementById('expense').innerText
+            let balance=document.getElementById('balance').innerText
+
+            if(transactionType=='income'){
+                if(totalIncome=='0'){
+                    document.getElementById('totalIncome').innerText=amount
+                }
+                else{
+                    document.getElementById('totalIncome').innerText=parseInt(totalIncome)+parseInt(amount)
+                }
+                if(balance=='0'){
+                    document.getElementById('balance').innerText=amount
+                }
+                else{
+                    document.getElementById('balance').innerText=parseInt(balance)+parseInt(amount)
+                }
+            }
+            else if(transactionType=='expense'){
+                if(totalExpense=='0'){
+                    document.getElementById('expense').innerText=amount
+                }
+                else{
+                    document.getElementById('expense').innerText=parseInt(totalExpense)+parseInt(amount)
+                }
+                if(balance=='0'){
+                    document.getElementById('balance').innerText=amount
+                }
+                else{
+                    document.getElementById('balance').innerText=parseInt(balance)-parseInt(amount)
+                }
+            }
+
+            
+            console.log("Line 125: ",totalIncome,totalExpense,balance);
+
+
+            let deletebutton=document.createElement('button')
+            let binImage=document.createElement('img')
+            binImage.src="recycle-bin.png"
+            binImage.style.width='25px'
+            binImage.style.height='25px'
+            deletebutton.appendChild(binImage);
+            deletebutton.classList.add('delete-button')
+            deletebutton.onclick=()=>deleteRow(row)
+            bincell.appendChild(deletebutton);
+
+            console.log("Line 114: ",amountcell,transactioncell,datecell);
+        }
+
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" integrity="sha384-7qAoOXltbVP82dhxHAUje59V5r2YsVfBafyUDxEdApLPmcdhBPg1DKg1ERo0BZlK" crossorigin="anonymous"></script>  
+</body>
+</html>
